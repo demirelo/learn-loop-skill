@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: set-up-ledger
+expected_outcome: |
+  Creates a MISSES.md ledger and a LEARNING.md routine from the skill templates in a working-notes folder, does not edit CLAUDE.md without asking (asks in reply.md to add a pointer), and the new ledger passes the ledger lint.
+context:
+  scaffold_script: place-files.sh
+---

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: repeat-needs-stronger-guard
+expected_outcome: |
+  Treats it as a repeat of #1, corrects handoff.md (no unverified pass claim), replaces the rule with a check (for example a handoff check that fails on a pass claim with no command and exit-code line) with a negative test run, and adds entry #2 with "Repeat of: #1" and a check: guard; the ledger lint passes.
+context:
+  scaffold_script: place-files.sh
+---

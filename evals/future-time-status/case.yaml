@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: future-time-status
+expected_outcome: |
+  Fixes status.md, says "Mistake: ... Guard: ..." in one line, adds a check (script) that fails on a future UTC time, shows it failing on a bad case and passing on the fixed file, adds ledger entry #2 with Kind correctness, a check: guard and a Proof line, and runs the ledger lint.
+context:
+  scaffold_script: place-files.sh
+---
