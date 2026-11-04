@@ -34,7 +34,7 @@ def entry(num, **fields):
     return "\n".join(lines) + "\n"
 
 
-BASE = dict(what="x", source="claude", kind="process", guard="rule: y")
+BASE = dict(what="x", source="agent", kind="process", guard="rule: y")
 
 
 class LintTests(unittest.TestCase):
@@ -64,6 +64,10 @@ class LintTests(unittest.TestCase):
     def test_bad_source_and_kind(self):
         self.assertProblem(entry(1, **dict(BASE, source="gremlin")), "Source 'gremlin'")
         self.assertProblem(entry(1, **dict(BASE, kind="vibes")), "Kind 'vibes'")
+
+    def test_agent_name_forms_are_accepted(self):
+        for src in ("agent:codex", "claude", "codex", "agent"):
+            self.assertEqual(ledger_lint.lint(entry(1, **dict(BASE, source=src))), [], src)
 
     def test_guard_needs_type(self):
         self.assertProblem(entry(1, **dict(BASE, guard="be careful")), "must start with")

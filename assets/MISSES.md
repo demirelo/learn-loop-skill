@@ -10,7 +10,7 @@ No entries yet. The first one looks like this:
 <!--
 ## 1 Reported a passing test that never ran
 - What: the summary said "all 40 tests pass"; the test command had not run in this session.
-- Source: claude
+- Source: agent
 - Kind: correctness
 - Guard: rule: every reported number names the command that produced it, in the same line.
 -->

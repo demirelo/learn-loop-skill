@@ -7,7 +7,7 @@ with an addendum line, not by rewriting history.
 ```markdown
 ## 12 Future time on the status page
 - What: the status page said "ready at 14:05 UTC" while the clock said 13:58.
-- Source: claude
+- Source: agent
 - Kind: correctness
 - Guard: check: scripts/time-lint.sh fails any file that states a UTC time later than now.
 - Proof: a file with "23:59 UTC" fails with exit 1 and names the time; the corrected page passes.
@@ -21,7 +21,7 @@ with an addendum line, not by rewriting history.
 |-------|----------|--------|
 | `## N title` | yes | N is a unique, increasing integer |
 | What | yes | what happened, with the concrete instance |
-| Source | yes | `claude`, `sub-agent`, `reviewer`, `tool`, `process`, `user-input` |
+| Source | yes | `agent` (or `agent:<name>`, e.g. `agent:codex`), `sub-agent`, `reviewer`, `tool`, `process`, `user-input` |
 | Kind | yes | `correctness` (wrong result, lost data, false claim), `process` (skipped step, wrong order), `communication` (unclear or misleading message) |
 | Guard | yes | starts with `check:`, `rule:` or `memory:`, then where the guard lives |
 | Proof | for `check` | the negative test: the bad case that fails, and the good case that passes |

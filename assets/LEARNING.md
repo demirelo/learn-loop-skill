@@ -1,6 +1,6 @@
 # How we learn from mistakes
 
-1. **Find:** anyone (you, Claude, a sub-agent, a reviewer, a tool) can find a mistake.
+1. **Find:** anyone (you, the agent, a sub-agent, a reviewer, a tool) can find a mistake.
 2. **Say it:** one line to the owner at once: "Mistake: … Guard: …".
 3. **Fix twice:** fix the instance, then add a guard the same day.
    Prefer a check with a negative test, then a rule where the work starts,

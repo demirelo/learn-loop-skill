@@ -59,3 +59,28 @@ guard for a mistake that gave a wrong result.
 - Two repeats in the same class: stop patching. Write a short redesign that
   closes the class by construction, and ask the user before you change
   scope or policy.
+
+## Agent hooks: checks on the agent's own actions
+
+Some mistakes happen in the agent's own commands (a hard delete, a push to
+the wrong branch). Guard those where the command starts:
+
+- **Claude Code:** a `PreToolUse` hook on `Bash` in `~/.claude/settings.json`
+  (all projects) or `.claude/settings.json` (one project). Exit code 2 blocks
+  the command and shows the reason to the agent. Example:
+  `examples/agent-hooks/no_hard_delete_hook.py`:
+
+  ```json
+  {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command",
+    "command": "python3 -I /path/to/no_hard_delete_hook.py", "timeout": 5}]}]}}
+  ```
+
+- **Other agents (Codex, Cursor, Gemini CLI, ...):** use the hook or rule
+  mechanism your agent version provides, if any; the same script works as a
+  plain check: `no_hard_delete_hook.py --command "<cmd>"` exits 2 on a hard
+  delete. Where the agent has no hook, guard the result instead: a git
+  pre-commit hook or a CI step that fails on the mistake.
+
+An agent hook changes the user's tool settings, so ask first. Test it both
+ways before you switch it on, and watch for false positives: a hook that
+blocks good work is a new mistake to record and fix.

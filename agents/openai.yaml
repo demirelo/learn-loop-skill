@@ -1,0 +1,4 @@
+interface:
+  display_name: "/learn-loop"
+  short_description: "Learn from every mistake: one-line report, a guard with a negative test, a ledger entry."
+  default_prompt: "Use $learn-loop: that was a mistake. Fix it, tell me in one line, add a guard that fails on it, and record it in the ledger."

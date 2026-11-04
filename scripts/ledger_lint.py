@@ -15,7 +15,9 @@ Standard library only, so it runs anywhere Python 3.8+ runs.
 import re
 import sys
 
-SOURCES = {"claude", "sub-agent", "reviewer", "tool", "process", "user-input"}
+SOURCES = {"agent", "sub-agent", "reviewer", "tool", "process", "user-input"}
+# Older ledgers name the agent directly; accept those names as the agent.
+AGENT_NAMES = {"claude", "codex", "gpt", "gemini", "cursor", "copilot"}
 KINDS = {"correctness", "process", "communication"}
 STRENGTH = {"memory": 0, "rule": 1, "check": 2}
 HEADING = re.compile(r"^##\s+(\d+)\b(.*)$")
@@ -73,6 +75,8 @@ def lint(text):
             if not f.get(key):
                 problems.append(f"{where}: missing '{key.capitalize()}:' line")
         src = f.get("source", "").split()[0].rstrip(".,;") if f.get("source") else ""
+        if src.startswith("agent:") or src in AGENT_NAMES:
+            src = "agent"
         if src and src not in SOURCES:
             problems.append(f"{where}: Source '{src}' is not one of {sorted(SOURCES)}")
         kind = f.get("kind", "").split()[0].rstrip(".,;") if f.get("kind") else ""
