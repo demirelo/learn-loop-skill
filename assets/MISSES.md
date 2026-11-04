@@ -2,7 +2,7 @@
 
 One entry per mistake whose cause can come back. Numbers only go up. Fix an
 old entry with an `- Addendum ...` line, never by rewriting it. Format and
-rules: `references/ledger-format.md` of the mistake-guard skill. Check this
+rules: `references/ledger-format.md` of the learn-loop skill. Check this
 file with `ledger_lint.py MISSES.md`.
 
 No entries yet. The first one looks like this:

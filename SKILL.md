@@ -1,10 +1,10 @@
 ---
-name: mistake-guard
+name: learn-loop
 description: |
   Fix every mistake twice: once now, and once so it cannot happen again. When a mistake happens (yours, a sub-agent's, a tool's, a reviewer's or the process's), report it in one line, add a guard in the same turn, preferring a check that fails on the mistake (script, test, CI step, lint) proven by a negative test, and record it in the project's mistake ledger. Use this skill whenever you notice you got something wrong: a wrong claim, a future timestamp, a skipped step, a failed command you said passed, a stale copy, a deleted file that should have been kept, a review finding that repeats, or the user says "that's wrong", "you did it again", "how do we stop this happening", "add a guard", "learn from this". Also use it before starting a task of a kind that failed before (read the ledger first), and when the user asks to set up a mistake ledger or a lessons file. Do not use it for ordinary bug fixing in the user's product code unless the bug came from your own process.
 ---
 
-# Mistake guard
+# Learn loop
 
 Every mistake gets fixed twice: the instance now, and the cause so the same
 mistake cannot happen again. The second fix is a **guard**. The best guard is

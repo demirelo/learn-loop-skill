@@ -1,4 +1,4 @@
-# mistake-guard
+# learn-loop
 
 A Claude Code skill that makes Claude **fix every mistake twice**: once now,
 and once so the same mistake cannot happen again.
@@ -45,8 +45,8 @@ Everything is Python 3.8+ standard library or plain shell. No dependencies.
 
 ## Install
 
-Copy this folder to `~/.claude/skills/mistake-guard/` (all projects) or to a
-project's `.claude/skills/mistake-guard/`. Then ask Claude: "set up a mistake
+Copy this folder to `~/.claude/skills/learn-loop/` (all projects) or to a
+project's `.claude/skills/learn-loop/`. Then ask Claude: "set up a mistake
 ledger for this repo". Claude copies the templates and asks before it adds a
 pointer to your `CLAUDE.md`.
 
