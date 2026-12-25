@@ -20,6 +20,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
+          enable-cache: false   # no dependencies to cache; the cache step fails on an empty path
       - name: Unit tests (ledger lint, example guards, agent hook)
         run: |
           python scripts/test_ledger_lint.py
