@@ -1,5 +1,7 @@
 # learn-loop
 
+[![Test](https://github.com/demirelo/learn-loop-skill/actions/workflows/test.yml/badge.svg)](https://github.com/demirelo/learn-loop-skill/actions/workflows/test.yml)
+
 A skill for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI and
 others) that makes the agent **learn from every mistake**: fix it now, and
 add a guard so the same mistake cannot happen again.
